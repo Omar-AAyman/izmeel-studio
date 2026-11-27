@@ -1,11 +1,18 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
+import { buildPageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "terms" });
-  return { title: t("title") };
+  const body = t("body");
+  return buildPageMetadata({
+    locale,
+    path: "/terms",
+    title: t("title"),
+    description: body.slice(0, 160).replace(/\s+/g, " ").trim(),
+  });
 }
 
 export default async function TermsPage({ params }: Props) {

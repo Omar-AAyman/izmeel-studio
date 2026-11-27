@@ -48,3 +48,9 @@ next-env.d.ts
 
 # sanity
 .sanity
+
+# env (keep the example committed)
+.env
+.env.local
+.env.*.local
+!.env.example

@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { siteConfig, isTeaserMode } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
-  if (isTeaserMode()) {
+  // Teaser + Vercel preview deployments stay out of the index.
+  if (isTeaserMode() || process.env.VERCEL_ENV === "preview") {
     return {
       rules: { userAgent: "*", disallow: "/" },
     };
@@ -12,8 +13,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/studio", "/api"],
+      // Sanity CMS at /studio (public About page is /en/studio · /ar/studio)
+      disallow: ["/studio", "/api/", "/hero-poster-capture"],
     },
-    sitemap: `${siteConfig.url}/sitemap.xml`,
+    sitemap: `${siteConfig.url.replace(/\/$/, "")}/sitemap.xml`,
+    host: siteConfig.url.replace(/\/$/, ""),
   };
 }

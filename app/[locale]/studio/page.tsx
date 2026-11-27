@@ -3,16 +3,19 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { StudioMark } from "@/components/sections/StudioMark";
 import { StudioPrinciples } from "@/components/sections/StudioPrinciples";
 import { StudioHowWeWork } from "@/components/sections/StudioHowWeWork";
+import { buildPageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/studio",
     title: t("pages.studio.title"),
     description: t("pages.studio.description"),
-  };
+  });
 }
 
 export default async function StudioPage({ params }: Props) {

@@ -6,16 +6,19 @@ import { getCaseStudies } from "@/lib/caseStudies";
 import { CutFrame } from "@/components/brand/CutFrame";
 import { ConceptBadge } from "@/components/brand/ConceptBadge";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { buildPageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/work",
     title: t("pages.work.title"),
     description: t("pages.work.description"),
-  };
+  });
 }
 
 export default async function WorkIndexPage({ params }: Props) {

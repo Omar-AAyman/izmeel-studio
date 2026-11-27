@@ -7,6 +7,25 @@ export const showConceptBadge = true;
 /** Home packages strip — off until real price bands exist (B10). */
 export const showPackages = false;
 
+/** Prefer explicit SITE_URL, then Vercel production host, then custom domain. */
+function resolveSiteUrl() {
+  const explicit =
+    process.env.SITE_URL?.trim() || process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/$/, "");
+
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    return `https://${vercelProd.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
+  }
+
+  const vercel = process.env.VERCEL_URL?.trim();
+  if (vercel) {
+    return `https://${vercel.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
+  }
+
+  return "https://izmeelstudio.com";
+}
+
 export const siteConfig = {
   name: "Izmeel Studio",
   nameAr: "إزميل ستوديو",
@@ -17,7 +36,7 @@ export const siteConfig = {
   description:
     "Izmeel Studio designs and builds websites, business systems, mobile apps and SaaS products for growing companies in Saudi Arabia and Egypt, in Arabic and English from day one.",
   handle: "@izmeel.studio",
-  url: process.env.SITE_URL ?? "https://izmeelstudio.com",
+  url: resolveSiteUrl(),
   mode: (process.env.NEXT_PUBLIC_SITE_MODE ?? "teaser") as "teaser" | "live",
   launchAt: process.env.LAUNCH_AT ?? "2026-12-17T20:30:00+03:00",
   showConceptBadge,

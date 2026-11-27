@@ -131,13 +131,9 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
   const teaser = isTeaserMode();
-  const ogImage = {
-    url: `/og/og-${locale === "ar" ? "ar" : "en"}.png`,
-    width: 1200,
-    height: 630,
-    alt: t("ogAlt"),
-  };
-
+  const preview = process.env.VERCEL_ENV === "preview";
+  // Canonical / hreflang / OG url are set per-page via buildPageMetadata —
+  // never pin them to home here or every route inherits the home canonical.
   return {
     metadataBase: new URL(siteConfig.url),
     title: {
@@ -147,29 +143,46 @@ export async function generateMetadata({
       template: String(t.raw("titleTemplate")).replace("{page}", "%s"),
     },
     description: t("homeDescription"),
-    robots: teaser
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
-    alternates: {
-      canonical: `${siteConfig.url}/${locale}`,
-      languages: {
-        en: `${siteConfig.url}/en`,
-        ar: `${siteConfig.url}/ar`,
-        "x-default": `${siteConfig.url}/en`,
-      },
+    applicationName: t("siteName"),
+    authors: [{ name: siteConfig.name, url: siteConfig.url }],
+    creator: siteConfig.name,
+    publisher: siteConfig.name,
+    category: "technology",
+    keywords: [
+      "Izmeel Studio",
+      "إزميل ستوديو",
+      "web design Saudi Arabia",
+      "business systems Riyadh",
+      "mobile apps Egypt",
+      "SaaS Arabic English",
+      "RTL websites",
+    ],
+    formatDetection: {
+      telephone: false,
+      email: false,
+      address: false,
     },
+    robots:
+      teaser || preview
+        ? { index: false, follow: false }
+        : {
+            index: true,
+            follow: true,
+            googleBot: {
+              index: true,
+              follow: true,
+              "max-image-preview": "large",
+              "max-snippet": -1,
+              "max-video-preview": -1,
+            },
+          },
     openGraph: {
       type: "website",
       locale: locale === "ar" ? "ar_SA" : "en_US",
-      url: `${siteConfig.url}/${locale}`,
       siteName: t("siteName"),
-      title: t("homeTitle"),
-      description: t("homeDescription"),
-      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
-      images: [ogImage.url],
     },
   };
 }

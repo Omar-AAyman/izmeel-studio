@@ -14,6 +14,9 @@ import { CutFrame } from "@/components/brand/CutFrame";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Chip } from "@/components/ui/Chip";
 import { FlipHero } from "@/components/motion/FlipHero";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, caseStudyJsonLd } from "@/lib/jsonld";
+import { buildPageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -30,12 +33,28 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
   const study = await getCaseStudy(slug);
   if (!study) return {};
-  return {
-    title: pick(study.title, locale),
-    robots: study.isPlaceholder
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
-  };
+  const t = await getTranslations({ locale, namespace: "work" });
+  const title = pick(study.title, locale);
+  const conceptLabel = t("concept");
+  const pageTitle = study.isPlaceholder
+    ? `${title} · ${conceptLabel}`
+    : title;
+  const description = pick(study.problem, locale)[0];
+  return buildPageMetadata({
+    locale,
+    path: `/work/${slug}`,
+    title: pageTitle,
+    description,
+    type: "article",
+    images: [
+      {
+        url: study.media.poster || study.media.heroMock,
+        width: 1600,
+        height: 1000,
+        alt: pageTitle,
+      },
+    ],
+  });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -46,6 +65,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   const t = await getTranslations({ locale, namespace: "work" });
   const tCase = await getTranslations({ locale, namespace: "caseStudy" });
+  const tMeta = await getTranslations({ locale, namespace: "meta" });
   const title = pick(study.title, locale);
   const clientType = pick(study.client.type, locale);
   const city = pick(study.client.city, locale);
@@ -83,6 +103,19 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          caseStudyJsonLd(study, locale),
+          breadcrumbJsonLd(
+            [
+              { name: tMeta("siteName"), path: "" },
+              { name: tMeta("pages.work.title"), path: "/work" },
+              { name: title, path: `/work/${slug}` },
+            ],
+            locale,
+          ),
+        ]}
+      />
       <article className="section pt-32">
         <div className="container">
           {placeholder ? (

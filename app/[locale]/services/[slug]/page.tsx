@@ -3,6 +3,9 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getCaseStudiesByService, pick, type ServiceSlug } from "@/content/case-studies.dummy";
 import { Button } from "@/components/ui/Button";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/jsonld";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
 const SLUGS: ServiceSlug[] = [
@@ -25,7 +28,12 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
   if (!SLUGS.includes(slug as ServiceSlug)) return {};
   const t = await getTranslations({ locale, namespace: "services" });
-  return { title: t(`items.${slug}.title`) };
+  return buildPageMetadata({
+    locale,
+    path: `/services/${slug}`,
+    title: t(`items.${slug}.title`),
+    description: `${t(`items.${slug}.promise`)} ${t(`items.${slug}.for`)}`.trim(),
+  });
 }
 
 export default async function ServiceDetailPage({ params }: Props) {
@@ -34,12 +42,28 @@ export default async function ServiceDetailPage({ params }: Props) {
   if (!SLUGS.includes(slug as ServiceSlug)) notFound();
 
   const t = await getTranslations({ locale, namespace: "services" });
+  const tMeta = await getTranslations({ locale, namespace: "meta" });
   const tp = await getTranslations({ locale, namespace: "packages" });
   const deliverables = t.raw(`items.${slug}.deliverables`) as string[];
   const related = getCaseStudiesByService(slug as ServiceSlug);
+  const title = t(`items.${slug}.title`);
+  const description = t(`items.${slug}.promise`);
 
   return (
     <>
+      <JsonLd
+        data={[
+          serviceJsonLd({ locale, slug, name: title, description }),
+          breadcrumbJsonLd(
+            [
+              { name: tMeta("siteName"), path: "" },
+              { name: tMeta("pages.services.title"), path: "/services" },
+              { name: title, path: `/services/${slug}` },
+            ],
+            locale,
+          ),
+        ]}
+      />
       <section className="section pt-32">
         <div className="container max-w-3xl">
           <h1 className="h1 mb-6">{t(`items.${slug}.title`)}</h1>

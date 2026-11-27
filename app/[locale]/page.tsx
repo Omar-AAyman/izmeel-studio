@@ -1,4 +1,4 @@
-import { setRequestLocale } from "next-intl/server";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Hero } from "@/components/sections/Hero";
 import { WhoItsFor } from "@/components/sections/WhoItsFor";
 import { Services } from "@/components/sections/Services";
@@ -9,10 +9,22 @@ import { Packages } from "@/components/sections/Packages";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Contact } from "@/components/sections/Contact";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { organizationJsonLd } from "@/lib/jsonld";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
+import { buildPageMetadata } from "@/lib/seo";
 import { showPackages } from "@/config/site";
 
 type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return buildPageMetadata({
+    locale,
+    path: "",
+    title: t("homeTitle"),
+    description: t("homeDescription"),
+  });
+}
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
@@ -20,7 +32,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={[organizationJsonLd(), websiteJsonLd(locale)]} />
       <Hero />
       <WhoItsFor />
       <Services />
