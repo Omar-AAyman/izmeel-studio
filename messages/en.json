@@ -1,0 +1,451 @@
+{
+  "meta": {
+    "siteName": "Izmeel Studio",
+    "homeTitle": "Izmeel Studio · Websites, business systems and apps",
+    "homeDescription": "Izmeel Studio designs and builds websites, business systems, mobile apps and SaaS products for growing companies in Saudi Arabia and Egypt, in Arabic and English from day one.",
+    "titleTemplate": "{page} · Izmeel Studio",
+    "domain": "izmeelstudio.com",
+    "email": "hello@izmeelstudio.com",
+    "ogAlt": "Izmeel Studio. Precisely carved, built to last.",
+    "pages": {
+      "services": {
+        "title": "Services",
+        "description": "Websites, business systems and ERP, mobile apps and SaaS products, designed and built in Arabic and English."
+      },
+      "process": {
+        "title": "Process",
+        "description": "Understand, measure, carve, test, deliver: the five steps every Izmeel Studio project follows."
+      },
+      "work": {
+        "title": "Concept work",
+        "description": "Six concept projects that show how we build websites, systems and apps."
+      },
+      "studio": {
+        "title": "Studio",
+        "description": "Izmeel is Arabic for chisel. Meet the studio behind the name."
+      },
+      "contact": {
+        "title": "Start a project",
+        "description": "Tell us what you need. We reply within one working day."
+      }
+    }
+  },
+  "nav": {
+    "work": "Work",
+    "services": "Services",
+    "process": "Process",
+    "studio": "Studio",
+    "contact": "Contact",
+    "startProject": "Start a project",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "langEn": "EN",
+    "langAr": "ع",
+    "switchLanguage": "عربي"
+  },
+  "hero": {
+    "label": "Websites · Business systems · Mobile apps · SaaS",
+    "headline": "Precisely carved, built to last.",
+    "support": "We design and build the websites, systems and apps that growing companies in Saudi Arabia and Egypt run on. Every project starts with a written plan.",
+    "ctaPrimary": "Start a project",
+    "ctaSecondary": "See the work",
+    "trust": "Arabic and English from day one · A written plan before any code",
+    "scrollCue": "Is this for you?"
+  },
+  "who": {
+    "title": "Does this sound like your business?",
+    "intro": "Three situations we see often. Drag the line to see what changes.",
+    "before": "Before",
+    "after": "After",
+    "dragHint": "Drag to compare",
+    "sliderLabel": "Compare before and after",
+    "tabs": {
+      "trading": {
+        "tab": "Trading and restaurants",
+        "problem": "Invoices and stock still live in Excel, and the e-invoicing deadline is getting closer.",
+        "solution": "One system for stock, sales and invoices, with ZATCA e-invoicing built in."
+      },
+      "clinics": {
+        "tab": "Clinics",
+        "problem": "Bookings arrive over WhatsApp, and missed appointments leave chairs empty.",
+        "solution": "Online booking, reminders and a patient portal. Built with patient-data privacy in mind (PDPL)."
+      },
+      "realEstate": {
+        "tab": "Real estate and services",
+        "problem": "An outdated website, and leads lost between WhatsApp and spreadsheets.",
+        "solution": "A new website with a simple CRM, so every enquiry has an owner."
+      }
+    },
+    "mocks": {
+      "sheetTitle": "stock_final_v3.xlsx",
+      "sheetCols": [
+        "Item",
+        "Qty",
+        "Price",
+        "Invoice"
+      ],
+      "chatTitle": "Clinic bookings",
+      "chatLines": [
+        "Is there a slot tomorrow?",
+        "Which doctor, please?",
+        "Sorry, I can't make it today."
+      ],
+      "leadsTitle": "leads_whatsapp_FINAL (2).xlsx",
+      "leadsCols": [
+        "Name",
+        "Source",
+        "Called?"
+      ]
+    },
+    "bridge": "Something else? Most projects fall into one of four kinds of work."
+  },
+  "services": {
+    "title": "What we build",
+    "intro": "Four kinds of work. We take each one from first sketch to launch.",
+    "explore": "See details →",
+    "quote": "Get a quote",
+    "whatYouGet": "What you get",
+    "relatedWork": "Related concept work",
+    "timelineNote": "Timeline and price are set in your written scope, after a short call.",
+    "deadlineLabel": "Days left until the ZATCA e-invoicing deadline (1 Feb 2027)",
+    "items": {
+      "websites": {
+        "title": "Websites",
+        "promise": "Websites that explain your business and bring in enquiries.",
+        "deliverables": [
+          "Arabic and English, with right-to-left done properly",
+          "Company, booking and online-store sites",
+          "Fast, and built to be found on Google"
+        ],
+        "for": "For companies whose website is outdated, or missing."
+      },
+      "business-systems": {
+        "title": "Business systems & ERP",
+        "promise": "Move your business off Excel and into one system.",
+        "deliverables": [
+          "Stock, sales, purchasing and approvals in one place",
+          "A simple CRM and live dashboards",
+          "ZATCA e-invoicing (Fatoora) integration"
+        ],
+        "for": "For trading, distribution and restaurants."
+      },
+      "mobile-apps": {
+        "title": "Mobile apps",
+        "promise": "Your service, one tap away for your customers.",
+        "deliverables": [
+          "iOS and Android",
+          "Booking, delivery and dispatch",
+          "Notifications and reminders"
+        ],
+        "for": "For clinics, delivery and service businesses."
+      },
+      "saas": {
+        "title": "SaaS products",
+        "promise": "Turn a product idea into a subscription business.",
+        "deliverables": [
+          "Multi-tenant from day one",
+          "Subscriptions and billing",
+          "An admin console that grows with you"
+        ],
+        "for": "For founders with a product idea."
+      }
+    }
+  },
+  "process": {
+    "title": "How a project runs",
+    "intro": "Whatever we build, the work follows the same five steps, and you always know which one we're on.",
+    "youGet": "You get:",
+    "steps": {
+      "understand": {
+        "title": "Understand",
+        "body": "We learn how your business runs today: who does what, where the data lives, what slows you down.",
+        "deliverable": "a short summary of how you work, and what to fix first."
+      },
+      "measure": {
+        "title": "Measure",
+        "body": "We turn that into a written scope: screens, integrations, timeline and price, agreed before any code.",
+        "deliverable": "a written scope, plan and price."
+      },
+      "carve": {
+        "title": "Carve",
+        "body": "We design and build in short cycles. You see each one and comment on it.",
+        "deliverable": "working screens to review at the end of each cycle."
+      },
+      "test": {
+        "title": "Test",
+        "body": "We test on real devices, in Arabic and English, with real cases from your business.",
+        "deliverable": "a tested version, ready to launch."
+      },
+      "deliver": {
+        "title": "Deliver",
+        "body": "We launch, train your team and hand over everything we agreed on.",
+        "deliverable": "the live product, training and documentation."
+      }
+    },
+    "blueprint": {
+      "boxes": [
+        "Sales",
+        "Stock",
+        "Invoices",
+        "Team",
+        "Customers"
+      ],
+      "dimensions": [
+        "Scope",
+        "Timeline",
+        "Price"
+      ],
+      "checks": [
+        "Arabic",
+        "English",
+        "Mobile",
+        "Data"
+      ]
+    }
+  },
+  "work": {
+    "title": "Concept work",
+    "intro": "Six concept projects, built the way we would build yours. The clients are fictional; the screens are real designs.",
+    "viewCase": "View project →",
+    "cursorView": "View",
+    "concept": "Concept",
+    "conceptNote": "Concept project. The client is fictional; the design and the build approach are ours.",
+    "contextCaption": "Concept project, shown in context",
+    "nextProject": "Yours could be next.",
+    "startProject": "Start a project",
+    "filterAll": "All",
+    "layoutGrid": "Grid",
+    "layoutList": "List"
+  },
+  "why": {
+    "title": "What you can count on",
+    "intro": "Six things that hold on every project.",
+    "items": [
+      {
+        "title": "Arabic and English from day one.",
+        "body": "Right-to-left is designed in from the first screen, not added at the end."
+      },
+      {
+        "title": "A written plan before any code.",
+        "body": "You see the scope, timeline and price in writing before work starts."
+      },
+      {
+        "title": "Built for Saudi Arabia and Egypt.",
+        "body": "Local payments: Mada, Apple Pay and STC Pay, plus Paymob and Fawry for Egypt."
+      },
+      {
+        "title": "Privacy, considered for clinics.",
+        "body": "Built with patient-data privacy in mind (PDPL)."
+      },
+      {
+        "title": "Built to grow.",
+        "body": "A new branch, feature or market shouldn't mean starting over, so we lay the foundations early."
+      },
+      {
+        "title": "We reply within one working day.",
+        "body": "By email or WhatsApp, whichever suits you."
+      }
+    ]
+  },
+  "packages": {
+    "title": "Starting points",
+    "intro": "Every project is priced after a short call. These are the usual places to start.",
+    "from": "From",
+    "quoted": "Priced after a short call",
+    "timeline": "Timeline set in your scope",
+    "getQuote": "Get a quote",
+    "items": {
+      "website": "Website",
+      "business-system": "Business system",
+      "mobile-app": "Mobile app",
+      "saas-mvp": "SaaS, first version"
+    },
+    "includes": {
+      "website": [
+        "Discovery and sitemap",
+        "Design in Arabic and English",
+        "Build, with content you can edit",
+        "Launch and training"
+      ],
+      "business-system": [
+        "Mapping how you work",
+        "Roles and workflows",
+        "Dashboards and reports",
+        "Handover documentation"
+      ],
+      "mobile-app": [
+        "User flows",
+        "iOS and Android build",
+        "App Store and Google Play submission",
+        "Notifications and analytics"
+      ],
+      "saas-mvp": [
+        "Multi-tenant core",
+        "Subscription billing",
+        "Admin console",
+        "Launch checklist"
+      ]
+    },
+    "typicalTimeline": "Timeline set in your scope",
+    "fromSAR": "From SAR {price}",
+    "fromEGP": "From EGP {price}"
+  },
+  "cta": {
+    "title": "Have something to build?",
+    "body": "Tell us what you need. Every project is priced after a short call, and we reply within one working day.",
+    "primary": "Start a project",
+    "whatsapp": "Message us on WhatsApp"
+  },
+  "contact": {
+    "title": "Start a project",
+    "intro": "A few details are enough. We reply within one working day with the next step.",
+    "preferWhatsApp": "Prefer WhatsApp?",
+    "success": "Thank you. Your message has arrived, and we'll reply within one working day.",
+    "sending": "Sending…",
+    "openMaps": "Open in Maps",
+    "fields": {
+      "name": "Your name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone or WhatsApp",
+      "country": "Country",
+      "service": "What do you need?",
+      "budget": "Budget",
+      "timeline": "When do you need it?",
+      "message": "Tell us about the project",
+      "messageHint": "How things work today, what isn't working, and what you'd like instead.",
+      "optional": "optional",
+      "consent": "I agree to the privacy policy",
+      "privacyLink": "Privacy",
+      "submit": "Send",
+      "website": "Website"
+    },
+    "countries": {
+      "SA": "Saudi Arabia",
+      "EG": "Egypt",
+      "OTHER": "Another country"
+    },
+    "services": {
+      "website": "Website",
+      "business-system": "Business system / ERP",
+      "mobile-app": "Mobile app",
+      "saas": "SaaS product",
+      "not-sure": "Not sure yet"
+    },
+    "timelines": {
+      "asap": "As soon as possible",
+      "1-3": "Within 1–3 months",
+      "3-6": "Within 3–6 months",
+      "exploring": "Just exploring for now"
+    },
+    "budgets": {
+      "placeholder": "Choose one",
+      "notSure": "Not sure yet",
+      "haveBudget": "I have a budget in mind"
+    },
+    "riyadh": "Riyadh, Saudi Arabia",
+    "errors": {
+      "required": "Please fill in this field.",
+      "email": "Please enter a valid email address.",
+      "consent": "Please accept the privacy policy to continue.",
+      "messageLength": "Please write between 20 and 2,000 characters.",
+      "rateLimit": "Too many attempts. Please wait a few minutes, or message us on WhatsApp.",
+      "generic": "Your message didn't send. Please try again, or reach us directly:",
+      "server": "We couldn't send your message right now. Please try again shortly."
+    },
+    "emailSubject": "New project enquiry · {name}"
+  },
+  "studio": {
+    "title": "Named after a chisel.",
+    "nameStory": "Izmeel is Arabic for chisel. Our mark is one bar cut by a single 25° strike: it reads “I” in English and “إ” in Arabic.",
+    "principlesTitle": "How we think",
+    "principles": [
+      {
+        "title": "One strike, nothing extra.",
+        "body": "Every screen and every feature has to earn its place."
+      },
+      {
+        "title": "Start from the business, not the tool.",
+        "body": "We learn how your business runs before we choose any technology."
+      },
+      {
+        "title": "Cut what doesn't belong.",
+        "body": "Fewer steps for your team, and fewer places for errors to hide."
+      },
+      {
+        "title": "Build it to last.",
+        "body": "Clean, documented foundations, ready for the next branch, feature or market."
+      }
+    ],
+    "where": "We work with growing companies in Saudi Arabia and Egypt.",
+    "markCaption": "One bar, one 25° strike.",
+    "howWeWorkTitle": "How we work",
+    "howWeWork": [
+      "A short call",
+      "A written scope and price",
+      "Short build cycles"
+    ],
+    "howWeWorkLink": "See the full process →"
+  },
+  "footer": {
+    "tagline": "Precisely carved, built to last.",
+    "services": "Services",
+    "studio": "Studio",
+    "contact": "Contact",
+    "social": "Follow us",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "location": "Riyadh, Saudi Arabia",
+    "rights": "© 2026 Izmeel Studio. All rights reserved.",
+    "reduceMotion": "Reduce motion",
+    "backToTop": "Back to top"
+  },
+  "notFound": {
+    "title": "This page isn't here.",
+    "body": "It may have moved, or the link may be wrong. The home page and our work are one click away.",
+    "home": "Back to home",
+    "work": "See the work"
+  },
+  "teaser": {
+    "headline": "Something precise is being carved.",
+    "sub": "Izmeel Studio · 17.12.2026",
+    "launchLine": "Launching Thursday 17 December 2026, 8:30 pm Saudi time.",
+    "units": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds"
+    },
+    "notify": "Notify me at launch",
+    "emailPlaceholder": "Your email",
+    "submitted": "Thank you. We'll email you on launch day.",
+    "live": "We're live. Come in."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "body": "Our full privacy policy is being prepared and will be published here soon. Until then, questions are welcome at hello@izmeelstudio.com."
+  },
+  "terms": {
+    "title": "Terms",
+    "body": "Our full terms are being prepared and will be published here soon. Until then, questions are welcome at hello@izmeelstudio.com."
+  },
+  "whatsapp": {
+    "label": "WhatsApp",
+    "prefill": "Hello Izmeel Studio, I'd like to talk about a project."
+  },
+  "media": {
+    "play": "Play video",
+    "pause": "Pause video"
+  },
+  "caseStudy": {
+    "conceptBanner": "Concept project: a fictional client, shown to explain how we work."
+  },
+  "a11y": {
+    "primaryNav": "Primary navigation",
+    "mobileNav": "Mobile navigation",
+    "logo": "Izmeel Studio, home",
+    "loading": "Loading",
+    "loadingPage": "Loading page"
+  }
+}

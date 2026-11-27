@@ -1,0 +1,556 @@
+/*
+ * Layout modes for the pinned sections (Services deck, Process blueprint).
+ * Default = normal flow with every state visible (mobile, reduced motion, no JS).
+ * GSAP sets data-deck / data-pinned on the section root only inside the desktop
+ * matchMedia context, and removes it again on revert.
+ */
+
+/* ---------- Shared pin heading (stays inside [data-pin] for the whole scrub) ---------- */
+.pin-heading {
+  flex: none;
+  max-width: 36rem;
+  margin-block-end: 1.5rem;
+}
+
+.pin-heading-title {
+  margin-block-end: 0.75rem;
+}
+
+.pin-heading--work {
+  max-width: 52ch;
+  margin-block-end: 1.25rem;
+}
+
+/* Short viewports: keep the title, drop the intro so the pin content still fits */
+@media (max-height: 759px) {
+  .pin-heading {
+    margin-block-end: 0.75rem;
+  }
+
+  .pin-heading-title {
+    margin-block-end: 0;
+    font-size: clamp(22px, 2vw + 0.6rem, 28px);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pin-heading-intro {
+    display: none;
+  }
+}
+
+/* ---------- Services ---------- */
+.svc-rail {
+  display: none;
+}
+
+.svc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.svc-pin-body {
+  display: contents;
+}
+
+[data-deck="true"] .svc-pin {
+  display: flex;
+  flex-direction: column;
+  height: min(720px, calc(100svh - 7rem));
+}
+
+[data-deck="true"] .svc-pin-body {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  flex: 1;
+  min-height: 0;
+}
+
+[data-deck="true"] .svc-rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  flex: none;
+}
+
+[data-deck="true"] .svc-stack {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  max-width: 1200px;
+}
+
+[data-deck="true"] .svc-card {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+[data-deck="true"] .svc-card-inner {
+  height: 100%;
+}
+
+/* Media stays full brightness — never dim/overlay under the wipe */
+[data-deck="true"] [data-media] {
+  filter: none;
+  opacity: 1;
+}
+
+.svc-rail-btn {
+  display: flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: 0;
+  padding-inline: 0.5rem;
+  color: var(--stone);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.svc-rail-btn::before {
+  content: "";
+  width: 1.25rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+  transition:
+    width 180ms var(--ease-strike),
+    opacity 180ms var(--ease-strike);
+}
+
+.svc-rail-btn[aria-current="true"] {
+  color: var(--edge-teal);
+}
+
+.svc-rail-btn[aria-current="true"]::before {
+  width: 2.25rem;
+  opacity: 1;
+}
+
+.svc-rail-btn:hover {
+  color: var(--marble);
+}
+
+.svc-rail-btn[aria-current="true"]:hover {
+  color: var(--edge-teal);
+}
+
+/* ---------- Process ---------- */
+.proc-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: default;
+  pointer-events: none;
+}
+
+[data-pinned="true"] .proc-btn {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.proc-num {
+  color: var(--marble);
+}
+
+[data-pinned="true"] .proc-pin {
+  display: flex;
+  flex-direction: column;
+  height: min(720px, calc(100svh - 7rem));
+}
+
+[data-pinned="true"] .proc-pin-body {
+  flex: 1;
+  min-height: 0;
+}
+
+[data-pinned="true"] .proc-step {
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--edge-teal) 35%, transparent);
+}
+
+[data-pinned="true"] .proc-step.is-active {
+  border-color: var(--edge-teal);
+}
+
+[data-pinned="true"] .proc-step .proc-num {
+  color: var(--stone);
+}
+
+[data-pinned="true"] .proc-step.is-active .proc-num {
+  color: var(--edge-teal);
+}
+
+[data-pinned="true"] .proc-step:not(.is-active) .proc-detail {
+  display: none;
+}
+
+/* ---------- Who it's for (3.2) ---------- */
+/*
+ * Default = reduced motion / forced reduce / no JS: the before and after screens
+ * sit side by side and there is no handle. The Draggable compare layout is only
+ * applied for no-preference (and GSAP adds data-compare, which shows the handle).
+ * Physical left is intentional on the handle: Draggable moves it with x.
+ */
+.who-bodies {
+  display: grid;
+}
+
+.who-body {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 250ms linear,
+    visibility 0s linear 250ms;
+}
+
+.who-body[data-active="true"] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 250ms linear;
+}
+
+.who-compare {
+  position: relative;
+}
+
+.who-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  background: var(--slate);
+}
+
+@media (min-width: 640px) {
+  .who-stage {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.who-panel {
+  display: none;
+  grid-column: 1 / -1;
+  grid-template-columns: inherit;
+  gap: inherit;
+}
+
+.who-panel[data-active="true"] {
+  display: grid;
+}
+
+.who-layer {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--slate);
+}
+
+.who-tag {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  z-index: 2;
+  padding: 6px 12px;
+  background: var(--obsidian);
+  color: var(--marble);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .who-tag {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.who-handle,
+.who-line {
+  display: none;
+}
+
+[data-compare="true"] .who-handle,
+[data-compare="true"] .who-line {
+  display: block;
+}
+
+.who-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 0;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.who-handle:focus-visible {
+  outline: none;
+}
+
+.who-grip {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.who-handle:focus-visible .who-grip {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.who-grip-fill {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background: var(--marble);
+  color: var(--obsidian);
+}
+
+.who-line {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.who-line line {
+  stroke: var(--marble);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion="true"]) {
+    .who-stage {
+      display: block;
+      position: relative;
+      aspect-ratio: 4 / 3;
+    }
+
+    .who-panel {
+      position: absolute;
+      inset: 0;
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 250ms linear,
+        visibility 0s linear 250ms;
+    }
+
+    .who-panel[data-active="true"] {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 250ms linear;
+    }
+
+    .who-layer {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+    }
+
+    .who-after {
+      clip-path: var(--who-clip, polygon(85% 0, 100% 0, 100% 100%, 85% 100%));
+    }
+
+    &[dir="rtl"] .who-after {
+      clip-path: var(--who-clip, polygon(0 0, 15% 0, 15% 100%, 0 100%));
+    }
+
+    .who-tag-after {
+      inset-inline-start: auto;
+      inset-inline-end: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+  html:not([data-reduced-motion="true"]) .who-stage {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ---------- Work (3.5) ---------- */
+/*
+ * Default = mobile native carousel (scroll-snap, 85vw cards). Desktop pin track and the
+ * reduced-motion poster grid are layered on top with media queries so the first paint is right.
+ */
+.work-viewport {
+  position: relative;
+}
+
+.work-track {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  list-style: none;
+  padding-block: 0.25rem;
+  padding-inline: var(--margin-mobile);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margin-mobile);
+  scrollbar-width: none;
+}
+
+.work-track::-webkit-scrollbar {
+  display: none;
+}
+
+.work-card {
+  flex: 0 0 85vw;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Work cards: soft plate behind v5 covers/loops + hairline edge. */
+.work-media {
+  background: var(--marble);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--obsidian) 10%, transparent),
+    0 16px 36px color-mix(in srgb, var(--obsidian) 45%, transparent);
+}
+
+.work-media-parallax {
+  transform: none;
+}
+
+.work-progress {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .work-track {
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion="true"]) {
+    .work-pin {
+      display: flex;
+      flex-direction: column;
+      height: min(760px, calc(100svh - 7rem));
+    }
+
+    .work-viewport {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      overflow: clip;
+    }
+
+    .work-track {
+      width: max-content;
+      gap: 2rem;
+      overflow: visible;
+      scroll-snap-type: none;
+      padding-inline: max(var(--gutter), calc((100vw - var(--content-max)) / 2));
+    }
+
+    .work-card {
+      flex: 0 0 clamp(380px, min(40vw, calc((100svh - 24rem) * 1.6)), 640px);
+      scroll-snap-align: none;
+    }
+
+    .work-progress {
+      display: block;
+      position: relative;
+      height: 1px;
+      background: color-mix(in srgb, var(--marble) 12%, transparent);
+    }
+
+    .work-progress > span {
+      position: absolute;
+      inset: 0;
+      background: var(--edge-teal);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    &[dir="rtl"] .work-progress > span {
+      transform-origin: right center;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-track {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    overflow: visible;
+    scroll-snap-type: none;
+    width: min(100% - (var(--margin-mobile) * 2), var(--content-max));
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  .work-card {
+    scroll-snap-align: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 640px) {
+  .work-track {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+html[data-reduced-motion="true"] {
+  .work-track {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    overflow: visible;
+    scroll-snap-type: none;
+    width: min(100% - (var(--margin-mobile) * 2), var(--content-max));
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  .work-card {
+    scroll-snap-align: none;
+  }
+}
+
+@media (min-width: 640px) {
+  html[data-reduced-motion="true"] .work-track {
+    grid-template-columns: 1fr 1fr;
+  }
+}

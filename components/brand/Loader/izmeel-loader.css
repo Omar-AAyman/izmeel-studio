@@ -1,0 +1,83 @@
+/* Izmeel Studio loader — First Strike. Generated from izmeel-loader.html (no dependencies). */
+.izmeel-loader {
+  --iz-teal: #0B9493;
+  --iz-edge: #3CC8BC;
+  --iz-obsidian: #161B21;
+  --iz-marble: #F6F4EF;
+  --iz-size: 96px;
+  --iz-duration: 2400ms;
+  position: relative;
+  display: inline-block;
+  width: var(--iz-size);
+  height: var(--iz-size);
+  line-height: 0;
+}
+/* Slot: the SVG inside .izmeel-loader__icon is the First Strike mark.
+   Parts are targeted by class, so the geometry can be updated without retiming. */
+.izmeel-loader__icon { width: 100%; height: 100%; }
+.izmeel-loader__icon svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.izmeel-loader__icon svg * { transform-box: view-box; }
+
+.izmeel-loader__slab  { fill: var(--iz-marble); }
+.izmeel-loader__whole { fill: var(--iz-marble); animation: iz-whole var(--iz-duration) linear infinite; }
+.izmeel-loader__chip  {
+  fill: var(--iz-marble);
+  transform-origin: 45px 14.663px; /* chip centroid in icon units */
+  animation: iz-chip var(--iz-duration) linear infinite;
+}
+.izmeel-loader__strike {
+  fill: none;
+  stroke: var(--iz-edge);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 16 400;
+  stroke-dashoffset: 16;
+  opacity: 0;
+  animation: iz-strike var(--iz-duration) cubic-bezier(0.55, 0, 0.85, 0.35) infinite;
+}
+
+/* One strike along the 25° cut */
+@keyframes iz-strike {
+  0%, 10%   { stroke-dashoffset: 16; opacity: 0; }
+  10.01%  { opacity: 1; }
+  20%       { stroke-dashoffset: -59.58; opacity: 1; }
+  20.01%, 100% { stroke-dashoffset: -59.58; opacity: 0; }
+}
+/* Uncut block shown under the pieces so no seam is visible before the strike */
+@keyframes iz-whole {
+  0%, 18.9%  { opacity: 1; }
+  19%, 96%   { opacity: 0; }
+  100%       { opacity: 1; }
+}
+/* The chip pops off, arcs round the right of the bar, turns 180° and closes the foot in teal */
+@keyframes iz-chip {
+  0%, 19% { transform: translate(0px, 0px) rotate(0deg); fill: var(--iz-marble); opacity: 1; }
+  21.75% { transform: translate(2.06px, -6.95px) rotate(0.32deg); fill: color-mix(in srgb, var(--iz-edge) 3.5%, var(--iz-marble)); }
+  24.5% { transform: translate(9.01px, -5.67px) rotate(3.07deg); fill: color-mix(in srgb, var(--iz-edge) 20.1%, var(--iz-marble)); }
+  27.25% { transform: translate(17.07px, 1.23px) rotate(9.7deg); fill: color-mix(in srgb, var(--iz-edge) 65.1%, var(--iz-marble)); }
+  30% { transform: translate(23.64px, 11.27px) rotate(22.45deg); fill: color-mix(in srgb, var(--iz-edge) 92.3%, var(--iz-marble)); }
+  32.75% { transform: translate(27.42px, 22.46px) rotate(45.62deg); fill: var(--iz-edge); }
+  35.5% { transform: translate(28.26px, 33.42px) rotate(84.54deg); fill: var(--iz-edge); }
+  38.25% { transform: translate(26.71px, 43.31px) rotate(126.54deg); fill: var(--iz-edge); }
+  41% { transform: translate(23.59px, 51.74px) rotate(153.17deg); fill: var(--iz-edge); }
+  43.75% { transform: translate(19.77px, 58.61px) rotate(167.91deg); fill: var(--iz-edge); }
+  46.5% { transform: translate(15.94px, 63.97px) rotate(175.75deg); fill: var(--iz-edge); }
+  49.25% { transform: translate(12.58px, 67.94px) rotate(179.3deg); fill: var(--iz-edge); }
+  52% { transform: translate(10px, 70.67px) rotate(180deg); fill: var(--iz-edge); }
+  54.08% { transform: translate(9.23px, 71.45px) rotate(184deg); fill: var(--iz-edge); }
+  56.17% { transform: translate(10.27px, 70.39px) rotate(178.6deg); fill: var(--iz-edge); }
+  58.25% { transform: translate(10px, 70.67px) rotate(180deg); fill: var(--iz-edge); }
+  84% { transform: translate(10px, 70.67px) rotate(180deg); fill: var(--iz-edge); opacity: 1; }
+  92% { transform: translate(10px, 70.67px) rotate(180deg); fill: var(--iz-edge); opacity: 0; }
+  92.01%, 96% { transform: translate(0px, 0px) rotate(0deg); fill: var(--iz-marble); opacity: 0; }
+  100% { transform: translate(0px, 0px) rotate(0deg); fill: var(--iz-marble); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .izmeel-loader__whole, .izmeel-loader__strike { animation: none; opacity: 0; }
+  .izmeel-loader__chip {
+    animation: none;
+    fill: var(--iz-edge);
+    transform: translate(10px, 70.667px) rotate(180deg);
+  }
+}

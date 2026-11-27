@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Izmeel Studio — First Strike logo animation (v2)</title>
+<!--
+  Izmeel Studio logo animation (First Strike mark). Pure SVG + JS, no dependencies.
+  Query params:
+    ?layout=square | vertical | landscape   (default: square)
+    &bg=transparent                         (no Obsidian background, for alpha renders)
+    &t=1.25                                 (freeze at a time in seconds)
+  Deterministic: window.izRender(t) draws the exact frame for time t (used by the renderer).
+  Built by src/build_html.py from final-v2 lockups (outlined text; plain I in the wordmark — the cut and teal foot live only on the icon). Tagline uses Inter.
+-->
+<style>
+  @font-face { font-family: "Inter"; src: url("fonts/Inter.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #161B21; }
+  body.is-transparent, html.is-transparent { background: transparent; }
+  svg#stage { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-label="Izmeel Studio">
+  <defs>
+    <linearGradient id="izStreak" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6F4EF" stop-opacity="0"/>
+      <stop offset="0.82" stop-color="#F6F4EF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="izStreakGlow" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3CC8BC" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3CC8BC" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="izWipe" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <linearGradient id="izWipe2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="izWipeMask" maskUnits="userSpaceOnUse" x="-20000" y="-20000" width="40000" height="40000">
+      <rect x="-20000" y="-20000" width="40000" height="40000" fill="url(#izWipe)"/>
+    </mask>
+    <mask id="izWipeMask2" maskUnits="userSpaceOnUse" x="-20000" y="-20000" width="40000" height="40000">
+      <rect x="-20000" y="-20000" width="40000" height="40000" fill="url(#izWipe2)"/>
+    </mask>
+    <filter id="izSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.6"/></filter>
+  </defs>
+  <g id="content">
+    <g id="iconMove"><g id="iconPlace"><g id="iconUnits">
+      <!-- icon in 100-unit grid: bar x 35..65, y 10..90 (same geometry as final-v2/icon/izmeel-icon-master.svg) -->
+      <polygon id="blockWhole" fill="#F6F4EF" points="35,10 65,10 65,90 35,90"/>
+      <polygon id="slabWithWedge" fill="#F6F4EF" points="35,23.99 65,10 65,90 35,90"/>
+      <polygon id="slab" fill="#F6F4EF" points="35,23.99 65,10 65,71.51 35,85.5"/>
+      <clipPath id="izGround"><rect x="0" y="0" width="100" height="90"/></clipPath>
+      <g clip-path="url(#izGround)"><polygon id="wedge" fill="#F6F4EF" points="35,85.5 65,71.51 65,90 35,90"/></g>
+      <polygon id="chip" fill="#F6F4EF" points="35,10 65,10 35,23.99"/>
+      <line id="guide" x1="77" y1="4.4" x2="23" y2="29.59" stroke="#3CC8BC" stroke-width="0.35" stroke-linecap="round" opacity="0"/>
+      <line id="streakGlow" stroke="url(#izStreakGlow)" stroke-width="2.2" stroke-linecap="round" filter="url(#izSoft)"/>
+      <line id="streak" stroke="url(#izStreak)" stroke-width="0.55" stroke-linecap="round"/>
+    </g></g></g>
+    <g id="wordWrap">
+      <g id="izmeelI"></g>
+      <g mask="url(#izWipeMask)"><g id="wordMove"><g id="izmeelRest"></g></g></g>
+      <g mask="url(#izWipeMask2)"><g id="studioMove"><g id="studio"></g></g></g>
+    </g>
+    <!-- echo of the icon that peels off and becomes the plain I -->
+    <g id="ghost" opacity="0"><polygon id="ghostSlab" fill="#F6F4EF"/><polygon id="ghostFoot" fill="#3CC8BC"/></g>
+    <text id="tagline" text-anchor="middle" fill="#D9D4CA" font-family="Inter, system-ui, sans-serif" font-weight="400">Precisely carved, built to last.</text>
+  </g>
+</svg>
+<script>
+(function () {
+  const LOCKUPS = {"stacked": {"izmeelT": "translate(0,2205)", "izmeelI": "<path fill=\"#F6F4EF\" d=\"M69 700V0H190V700Z\"/>", "izmeelRest": "<path fill=\"#F6F4EF\" d=\"M346 700V546L703 122V108H356V0H827V154L470 578V592H831V700Z\"/><path fill=\"#F6F4EF\" d=\"M984 700V0H1209L1345 619H1362L1499 0H1723V700H1607V87H1590L1454 700H1254L1118 87H1101V700Z\"/><path fill=\"#F6F4EF\" d=\"M1902 700V0H2348V109H2023V293H2320V402H2023V591H2353V700Z\"/><path fill=\"#F6F4EF\" d=\"M2498 700V0H2944V109H2619V293H2916V402H2619V591H2949V700Z\"/><path fill=\"#F6F4EF\" d=\"M3094 700V0H3215V591H3543V700Z\"/>", "izTr": [0.0, 2205.0], "studioT": "translate(711.32,3290) scale(0.42)", "studio": "<path fill=\"#D9D4CA\" d=\"M311 714Q232 714 171.0 686.0Q110 658 75.5 603.5Q41 549 41 471V446H148V471Q148 545 192.5 582.0Q237 619 311 619Q386 619 424.0 587.5Q462 556 462 506Q462 473 444.0 452.0Q426 431 393.0 418.5Q360 406 314 395L277 386Q210 370 160.5 346.5Q111 323 84.0 284.0Q57 245 57 184Q57 122 87.5 78.0Q118 34 172.0 10.0Q226 -14 299 -14Q372 -14 429.5 11.0Q487 36 520.0 85.0Q553 134 553 208V244H446V208Q446 163 427.5 135.0Q409 107 376.0 94.0Q343 81 299 81Q235 81 199.5 107.5Q164 134 164 181Q164 213 179.5 233.5Q195 254 225.0 267.0Q255 280 300 290L337 299Q405 314 457.0 337.5Q509 361 539.0 401.0Q569 441 569 504Q569 567 537.5 614.0Q506 661 448.0 687.5Q390 714 311 714Z\"/><path fill=\"#D9D4CA\" d=\"M1179 700V98H964V0H1502V98H1287V700Z\"/><path fill=\"#D9D4CA\" d=\"M2192 714Q2109 714 2049.5 684.0Q1990 654 1957.5 597.5Q1925 541 1925 460V0H2034V463Q2034 537 2075.0 577.0Q2116 617 2192 617Q2268 617 2309.0 577.0Q2350 537 2350 463V0H2458V460Q2458 541 2426.0 597.5Q2394 654 2334.0 684.0Q2274 714 2192 714Z\"/><path fill=\"#D9D4CA\" d=\"M2903 700V604H2997V96H2903V0H3183Q3323 0 3397.5 71.0Q3472 142 3472 285V416Q3472 559 3397.5 629.5Q3323 700 3183 700ZM3106 602H3184Q3275 602 3319.0 556.0Q3363 510 3363 419V281Q3363 189 3319.0 144.0Q3275 99 3184 99H3106Z\"/><path fill=\"#D9D4CA\" d=\"M3924 700V0H4032V700Z\"/><path fill=\"#D9D4CA\" d=\"M4771 714Q4642 714 4566.0 641.5Q4490 569 4490 432V268Q4490 131 4566.0 58.5Q4642 -14 4771 -14Q4900 -14 4976.5 58.5Q5053 131 5053 268V432Q5053 569 4976.5 641.5Q4900 714 4771 714ZM4771 617Q4854 617 4899.0 568.5Q4944 520 4944 436V264Q4944 180 4899.0 131.5Q4854 83 4771 83Q4690 83 4644.0 131.5Q4598 180 4598 264V436Q4598 520 4644.0 568.5Q4690 617 4771 617Z\"/>", "iconTf": [734.0, -210.0, 21.0]}, "horizontal": {"izmeelT": "translate(966.88,0)", "izmeelI": "<path fill=\"#F6F4EF\" d=\"M69 700V0H190V700Z\"/>", "izmeelRest": "<path fill=\"#F6F4EF\" d=\"M346 700V546L703 122V108H356V0H827V154L470 578V592H831V700Z\"/><path fill=\"#F6F4EF\" d=\"M984 700V0H1209L1345 619H1362L1499 0H1723V700H1607V87H1590L1454 700H1254L1118 87H1101V700Z\"/><path fill=\"#F6F4EF\" d=\"M1902 700V0H2348V109H2023V293H2320V402H2023V591H2353V700Z\"/><path fill=\"#F6F4EF\" d=\"M2498 700V0H2944V109H2619V293H2916V402H2619V591H2949V700Z\"/><path fill=\"#F6F4EF\" d=\"M3094 700V0H3215V591H3543V700Z\"/>", "izTr": [966.88, 0.0], "studioT": "translate(4884.88,0)", "studio": "<path fill=\"#D9D4CA\" d=\"M311 714Q232 714 171.0 686.0Q110 658 75.5 603.5Q41 549 41 471V446H148V471Q148 545 192.5 582.0Q237 619 311 619Q386 619 424.0 587.5Q462 556 462 506Q462 473 444.0 452.0Q426 431 393.0 418.5Q360 406 314 395L277 386Q210 370 160.5 346.5Q111 323 84.0 284.0Q57 245 57 184Q57 122 87.5 78.0Q118 34 172.0 10.0Q226 -14 299 -14Q372 -14 429.5 11.0Q487 36 520.0 85.0Q553 134 553 208V244H446V208Q446 163 427.5 135.0Q409 107 376.0 94.0Q343 81 299 81Q235 81 199.5 107.5Q164 134 164 181Q164 213 179.5 233.5Q195 254 225.0 267.0Q255 280 300 290L337 299Q405 314 457.0 337.5Q509 361 539.0 401.0Q569 441 569 504Q569 567 537.5 614.0Q506 661 448.0 687.5Q390 714 311 714Z\"/><path fill=\"#D9D4CA\" d=\"M999 700V98H784V0H1322V98H1107V700Z\"/><path fill=\"#D9D4CA\" d=\"M1832 714Q1749 714 1689.5 684.0Q1630 654 1597.5 597.5Q1565 541 1565 460V0H1674V463Q1674 537 1715.0 577.0Q1756 617 1832 617Q1908 617 1949.0 577.0Q1990 537 1990 463V0H2098V460Q2098 541 2066.0 597.5Q2034 654 1974.0 684.0Q1914 714 1832 714Z\"/><path fill=\"#D9D4CA\" d=\"M2363 700V604H2457V96H2363V0H2643Q2783 0 2857.5 71.0Q2932 142 2932 285V416Q2932 559 2857.5 629.5Q2783 700 2643 700ZM2566 602H2644Q2735 602 2779.0 556.0Q2823 510 2823 419V281Q2823 189 2779.0 144.0Q2735 99 2644 99H2566Z\"/><path fill=\"#D9D4CA\" d=\"M3204 700V0H3312V700Z\"/><path fill=\"#D9D4CA\" d=\"M3871 714Q3742 714 3666.0 641.5Q3590 569 3590 432V268Q3590 131 3666.0 58.5Q3742 -14 3871 -14Q4000 -14 4076.5 58.5Q4153 131 4153 268V432Q4153 569 4076.5 641.5Q4000 714 3871 714ZM3871 617Q3954 617 3999.0 568.5Q4044 520 4044 436V264Q4044 180 3999.0 131.5Q3954 83 3871 83Q3790 83 3744.0 131.5Q3698 180 3698 264V436Q3698 520 3744.0 568.5Q3790 617 3871 617Z\"/>", "iconTf": [-474.6933333333333, -328.12666666666667, 13.562666666666667]}};
+  const q = new URLSearchParams(location.search);
+  const layout = q.get("layout") || "square";
+  if (q.get("bg") === "transparent") { document.documentElement.classList.add("is-transparent"); document.body.classList.add("is-transparent"); }
+  const $ = (id) => document.getElementById(id);
+  const svg = $("stage");
+  const SIN = Math.sin(25 * Math.PI / 180), COS = Math.cos(25 * Math.PI / 180), TAN = Math.tan(25 * Math.PI / 180);
+
+  // ---- layout geometry (lockup coordinates taken from final-v2 SVGs) ----
+  const L = layout === "landscape"
+    ? { lock: LOCKUPS.horizontal, tagSize: 215, tagGap: 470,
+        fit: [0.64, 0.50], startIconH: 0.40 }
+    : { lock: LOCKUPS.stacked, tagSize: 168, tagGap: 330,
+        fit: layout === "vertical" ? [0.76, 0.56] : [0.70, 0.66], startIconH: layout === "vertical" ? 0.28 : 0.40 };
+  $("izmeelI").setAttribute("transform", L.lock.izmeelT); $("izmeelI").innerHTML = L.lock.izmeelI;
+  $("izmeelRest").setAttribute("transform", L.lock.izmeelT); $("izmeelRest").innerHTML = L.lock.izmeelRest;
+  $("studio").setAttribute("transform", L.lock.studioT); $("studio").innerHTML = L.lock.studio;
+  const [itx, ity, isc] = L.lock.iconTf;
+  $("iconPlace").setAttribute("transform", `translate(${itx},${ity}) scale(${isc})`);
+  const iconC = [itx + 50 * isc, ity + 50 * isc]; // icon centre in lockup coords
+
+  let VB, wordBox, restBox, studioBox, W = window.innerWidth, H = window.innerHeight;
+  function doLayout() {
+    W = window.innerWidth; H = window.innerHeight;
+    const lb = $("content").getBBox(); // before tagline placement, tagline is at 0,0 – measure lockup only
+    const iconBox = { x: itx + 35 * isc, y: ity + 10 * isc, w: 30 * isc, h: 80 * isc };
+    wordBox = $("wordWrap").getBBox();
+    restBox = $("izmeelRest").getBBox(); { const [a, b] = L.lock.izTr; restBox = { x: restBox.x + a, y: restBox.y + b, width: restBox.width, height: restBox.height }; }
+    studioBox = $("studioMove").getBBox();
+    const x0 = Math.min(iconBox.x, wordBox.x), x1 = Math.max(iconBox.x + iconBox.w, wordBox.x + wordBox.width);
+    const yb = Math.max(iconBox.y + iconBox.h, wordBox.y + wordBox.height);
+    const tag = $("tagline");
+    tag.setAttribute("font-size", L.tagSize);
+    tag.setAttribute("letter-spacing", (L.tagSize * 0.01).toFixed(2));
+    tag.setAttribute("x", (x0 + x1) / 2);
+    tag.setAttribute("y", yb + L.tagGap + L.tagSize * 0.72);
+    const tb = tag.getBBox();
+    const cx0 = Math.min(x0, tb.x), cx1 = Math.max(x1, tb.x + tb.width);
+    const cy0 = Math.min(iconBox.y, wordBox.y), cy1 = tb.y + tb.height;
+    const cw = cx1 - cx0, ch = cy1 - cy0;
+    const upp = Math.max(cw / (L.fit[0] * W), ch / (L.fit[1] * H)); // units per px
+    const vw = W * upp, vh = H * upp;
+    VB = { x: (cx0 + cx1) / 2 - vw / 2, y: (cy0 + cy1) / 2 - vh / 2, w: vw, h: vh };
+    svg.setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
+  }
+
+  // ---- easing ----
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+    const cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+    const sx = (t) => ((ax * t + bx) * t + cx) * t, sy = (t) => ((ay * t + by) * t + cy) * t;
+    const dx = (t) => (3 * ax * t + 2 * bx) * t + cx;
+    return (x) => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x;
+      for (let i = 0; i < 8; i++) { const e = sx(t) - x; const d = dx(t); if (Math.abs(e) < 1e-6 || Math.abs(d) < 1e-6) break; t -= e / d; }
+      return sy(clamp(t)); };
+  }
+  const eOut = cubicBezier(0.16, 1, 0.3, 1);        // expo-like out
+  const eInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const eStrike = cubicBezier(0.55, 0, 0.85, 0.35);  // accelerating blade
+  const eFlight = cubicBezier(0.3, 0.55, 0.55, 0.92); // pop, carry, arrive with some speed
+  const eIn = cubicBezier(0.5, 0, 0.9, 0.5);
+  const mix = (c1, c2, k) => { const a = [1, 3, 5].map(i => parseInt(c1.substr(i, 2), 16)), b = [1, 3, 5].map(i => parseInt(c2.substr(i, 2), 16));
+    return "#" + a.map((v, i) => Math.round(lerp(v, b[i], k)).toString(16).padStart(2, "0")).join(""); };
+  const bez = (p0, p1, p2, p3, u) => { const m = 1 - u; return m * m * m * p0 + 3 * m * m * u * p1 + 3 * m * u * u * p2 + u * u * u * p3; };
+
+  // ---- timeline (seconds) — v2: anticipation, readable strike, slow flight, icon-becomes-I ----
+  const T = { appear: [0.05, 0.70], guide: [0.72, 1.06], strike: [1.10, 1.40], flight: [1.38, 2.62], wedge: [1.50, 1.88],
+              move: [2.72, 3.42], ghost: [3.36, 4.08], wipe: [3.86, 4.56], studio: [4.06, 4.72], tag: [4.48, 5.05], end: 5.6 };
+  const DUR = T.end;
+  const A = [77, 10 - 12 * TAN], B = [23, 23.99 + 12 * TAN]; // strike line through the top cut, upper-right -> lower-left
+  const C0 = [45, 14.663];                                   // chip centroid
+  const FOOT_D = [10, 70.667];                               // chip → foot translation (with 180° turn)
+  const P1 = [-4, -30], P2 = [62, 22];                       // flight path (arc round the right of the bar)
+  const SLAB = [[35, 23.99], [65, 10], [65, 71.51], [35, 85.5]], FOOT = [[35, 90], [65, 90], [65, 76.01]];
+  const toLock = (p) => [itx + p[0] * isc, ity + p[1] * isc];
+  const ptsStr = (a) => a.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" ");
+  const strikeDir = [(B[0] - A[0]) / Math.hypot(B[0] - A[0], B[1] - A[1]), (B[1] - A[1]) / Math.hypot(B[0] - A[0], B[1] - A[1])];
+
+  function wipeGrad(id, box, p, featherK) {
+    const n = [SIN, COS], proj = (x, y) => x * n[0] + y * n[1];
+    const sMin = proj(box.x, box.y), sMax = proj(box.x + box.width, box.y + box.height);
+    const feather = (sMax - sMin) * featherK;
+    const edge = lerp(sMin, sMax + feather * 1.05, p);
+    const g = $(id);
+    g.setAttribute("x1", n[0] * (edge - feather)); g.setAttribute("y1", n[1] * (edge - feather));
+    g.setAttribute("x2", n[0] * edge); g.setAttribute("y2", n[1] * edge);
+  }
+
+  function render(t) {
+    const vc = [VB.x + VB.w / 2, VB.y + VB.h / 2];
+    const s0 = (L.startIconH * VB.h) / (80 * isc);
+    const pxToUnits = (VB.w / W) / (isc * s0); // 1 screen px in icon units at the start scale
+
+    // 1. block appears
+    const a = eOut(seg(t, ...T.appear));
+    // impact nudge: ~1.5 px along the strike, damped
+    const cutAt = lerp(T.strike[0], T.strike[1], 0.80);
+    let nx = 0, ny = 0;
+    if (t > cutAt) { const tau = t - cutAt; const k = 1.6 * pxToUnits * Math.sin(tau * Math.PI * 2 / 0.16) * Math.exp(-tau * 22); nx = strikeDir[0] * k; ny = strikeDir[1] * k; }
+    $("iconUnits").setAttribute("opacity", a.toFixed(4));
+    $("iconUnits").setAttribute("transform", `translate(${50 + nx} ${50 + ny}) scale(${lerp(0.965, 1, a)}) translate(-50 ${-50 + lerp(3, 0, a)})`);
+
+    // 2a. anticipation: a hairline guide traces the cut, the chisel "takes a breath"
+    const gIn = eInOut(seg(t, ...T.guide)), gOut = 1 - seg(t, T.strike[0] + 0.10, T.strike[0] + 0.22);
+    const guide = $("guide");
+    guide.setAttribute("opacity", (0.45 * gIn * gOut).toFixed(3));
+    guide.setAttribute("stroke-dasharray", `${(59.6 * gIn).toFixed(2)} 200`);
+    // 2b. the strike: a light streak along the 25° cut
+    const sp = eStrike(seg(t, ...T.strike));
+    const head = [lerp(A[0], B[0], sp), lerp(A[1], B[1], sp)];
+    const tailK = Math.max(0, sp - 0.62);
+    const tail = [lerp(A[0], B[0], tailK), lerp(A[1], B[1], tailK)];
+    const fade = 1 - seg(t, T.strike[1], T.strike[1] + 0.26);
+    const on = t >= T.strike[0] && fade > 0;
+    for (const id of ["streak", "streakGlow"]) {
+      const el = $(id);
+      el.setAttribute("x1", tail[0]); el.setAttribute("y1", tail[1]);
+      el.setAttribute("x2", head[0]); el.setAttribute("y2", head[1]);
+      el.setAttribute("opacity", on ? (fade * (id === "streak" ? 1 : 0.95)).toFixed(3) : 0);
+    }
+    $("streak").setAttribute("stroke-width", "0.75"); $("streakGlow").setAttribute("stroke-width", "2.8");
+    for (const id of ["izStreak", "izStreakGlow"]) {
+      const g = $(id); g.setAttribute("x1", tail[0]); g.setAttribute("y1", tail[1]); g.setAttribute("x2", head[0]); g.setAttribute("y2", head[1]);
+    }
+    const cut = t >= cutAt;
+
+    // 3. chip flight (slow enough to read): pops off, arcs round the right, turns 180°, lands as the teal foot
+    let tx = 0, ty = 0, rot = 0, chipCol = "#F6F4EF";
+    if (cut) {
+      const fu = seg(t, T.flight[0], T.flight[1]);
+      const u = eFlight(fu);
+      tx = bez(0, P1[0], P2[0], FOOT_D[0], u); ty = bez(0, P1[1], P2[1], FOOT_D[1], u);
+      rot = 180 * eInOut(seg(t, T.flight[0] + 0.06, T.flight[1] - 0.03));
+      chipCol = mix("#F6F4EF", "#3CC8BC", eInOut(seg(t, T.flight[0] + 0.04, T.flight[0] + 0.60)));
+      if (t > T.flight[1]) {
+        const tau = t - T.flight[1];
+        const sN = Math.sin(tau * Math.PI * 2 / 0.40) * Math.exp(-tau * 10);
+        const n = Math.hypot(-52, 48.67);
+        tx += 1.15 * sN * (-52 / n); ty += 1.15 * sN * (48.67 / n);
+        rot += 5 * sN;
+      }
+    }
+    const chip = $("chip");
+    chip.setAttribute("fill", chipCol);
+    chip.setAttribute("transform", `translate(${C0[0] + tx} ${C0[1] + ty}) rotate(${rot}) translate(${-C0[0]} ${-C0[1]})`);
+
+    const wk = seg(t, ...T.wedge), we = eIn(wk);
+    $("blockWhole").style.display = cut ? "none" : "";
+    $("slabWithWedge").style.display = cut && t < T.wedge[0] ? "" : "none";
+    $("slab").style.display = cut && t >= T.wedge[0] ? "" : "none";
+    const wedge = $("wedge");
+    wedge.style.display = cut && t >= T.wedge[0] && wk < 1 ? "" : "none";
+    wedge.setAttribute("transform", `translate(0 ${22 * we})`);
+
+    // 4. icon travels into its lockup position
+    const m = eInOut(seg(t, ...T.move));
+    const sc = lerp(s0, 1, m);
+    const cx = lerp(vc[0], iconC[0], m), cy = lerp(vc[1], iconC[1], m);
+    $("iconMove").setAttribute("transform", `translate(${cx} ${cy}) scale(${sc}) translate(${-iconC[0]} ${-iconC[1]})`);
+
+    // 5. the echo: a copy of the icon peels off, slides and morphs into the plain I of IZMEEL
+    const [ix, iy] = L.lock.izTr; const I0 = [ix + 69, iy], I1 = [ix + 190, iy + 700];
+    const gp = eInOut(seg(t, ...T.ghost));
+    const slabTo = [[I0[0], I0[1]], [I1[0], I0[1]], [I1[0], I1[1]], [I0[0], I1[1]]];
+    const footTo = [[I0[0], I1[1]], [I1[0], I1[1]], [I1[0], I1[1]]];
+    const shape = eInOut(seg(t, T.ghost[0] + 0.10, T.ghost[1]));       // shape lags position slightly
+    const slabFrom = SLAB.map(toLock), footFrom = FOOT.map(toLock);
+    const ctrFrom = [itx + 50 * isc, ity + 50 * isc], ctrTo = [(I0[0] + I1[0]) / 2, (I0[1] + I1[1]) / 2];
+    const ctr = [lerp(ctrFrom[0], ctrTo[0], gp), lerp(ctrFrom[1], ctrTo[1], gp)];
+    const place = (pf, pt) => { // morph shape about its own centre, then carry the centre along the path
+      const rf = [pf[0] - ctrFrom[0], pf[1] - ctrFrom[1]], rt = [pt[0] - ctrTo[0], pt[1] - ctrTo[1]];
+      return [ctr[0] + lerp(rf[0], rt[0], shape), ctr[1] + lerp(rf[1], rt[1], shape)]; };
+    $("ghostSlab").setAttribute("points", ptsStr(slabFrom.map((p, i) => place(p, slabTo[i]))));
+    $("ghostFoot").setAttribute("points", ptsStr(footFrom.map((p, i) => place(p, footTo[i]))));
+    $("ghostFoot").setAttribute("opacity", (1 - eInOut(seg(t, T.ghost[0], T.ghost[0] + 0.40))).toFixed(3));
+    const ghostOn = t >= T.ghost[0] && t < T.ghost[1];
+    $("ghost").setAttribute("opacity", ghostOn ? lerp(0.72, 1, eInOut(seg(t, T.ghost[0], T.ghost[1]))).toFixed(3) : 0);
+    $("izmeelI").setAttribute("opacity", t >= T.ghost[1] ? 1 : 0);
+
+    // 6. Z-M-E-E-L follows the I along the 25° edge, then STUDIO
+    const wp = eInOut(seg(t, ...T.wipe));
+    wipeGrad("izWipe", restBox, wp, 0.16);
+    $("wordMove").setAttribute("transform", `translate(${lerp(-restBox.height * 0.08, 0, eOut(seg(t, T.wipe[0], T.wipe[1] + 0.2)))} 0)`);
+    wipeGrad("izWipe2", studioBox, eInOut(seg(t, ...T.studio)), 0.18);
+    $("studioMove").setAttribute("transform", `translate(${lerp(-restBox.height * 0.06, 0, eOut(seg(t, T.studio[0], T.studio[1] + 0.2)))} 0)`);
+    $("wordWrap").setAttribute("opacity", 1);
+
+    // 7. tagline
+    const tg = eOut(seg(t, ...T.tag));
+    $("tagline").setAttribute("opacity", tg.toFixed(3));
+    $("tagline").setAttribute("transform", `translate(0 ${lerp(L.tagSize * 0.35, 0, tg)})`);
+  }
+
+  window.IZ_DURATION = DUR;
+  window.izReady = document.fonts.ready.then(() => { doLayout(); render(0); return true; });
+  window.izRender = (t) => render(t);
+  window.addEventListener("resize", () => { doLayout(); });
+  window.izReady.then(() => {
+    const frozen = q.get("t");
+    if (frozen !== null) { render(parseFloat(frozen)); return; }
+    if (q.get("autoplay") === "0") return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { render(DUR); return; }
+    const t0 = performance.now();
+    const loop = (now) => { const t = (now - t0) / 1000; render(Math.min(t, DUR)); if (t < DUR) requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>

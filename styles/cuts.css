@@ -1,0 +1,108 @@
+/* 25° cut utilities — physical left/right only here, with RTL variants */
+
+.cut-btn {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut-rise),
+    100% 100%,
+    0 100%
+  );
+}
+
+[dir="rtl"] .cut-btn {
+  clip-path: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--cut-rise)
+  );
+}
+
+.cut-frame {
+  container-type: inline-size;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 8%) 0,
+    100% calc(8cqw * 0.4663),
+    100% 100%,
+    0 100%
+  );
+}
+
+[dir="rtl"] .cut-frame {
+  container-type: inline-size;
+  clip-path: polygon(
+    8% 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(8cqw * 0.4663)
+  );
+}
+
+.cut-section-top {
+  container-type: inline-size;
+  clip-path: polygon(
+    0 0,
+    100% min(12vh, 100cqw * 0.4663),
+    100% 100%,
+    0 100%
+  );
+}
+
+[dir="rtl"] .cut-section-top {
+  clip-path: polygon(
+    0 min(12vh, 100cqw * 0.4663),
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.cut-section-bottom {
+  container-type: inline-size;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - min(12vh, 100cqw * 0.4663)),
+    0 100%
+  );
+}
+
+[dir="rtl"] .cut-section-bottom {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 calc(100% - min(12vh, 100cqw * 0.4663))
+  );
+}
+
+.btn-wrap:focus-within {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.strike-divider {
+  position: relative;
+  height: 1px;
+  background: color-mix(in srgb, var(--marble) 8%, transparent);
+}
+
+.strike-divider::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 24px;
+  height: 1px;
+  background: var(--edge-teal);
+  transform: skewX(-25deg);
+  transform-origin: start center;
+}
+
+[dir="rtl"] .strike-divider::after {
+  transform: skewX(25deg);
+}
